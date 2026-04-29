@@ -54,14 +54,14 @@ impl Metadata {
     pub fn modified(&self) -> Option<SystemTime> {
         #[cfg(not(windows))]
         {
-            #[cfg(not(any(target_os = "aix", target_os = "hurd")))]
+            #[cfg(not(any(target_os = "aix", target_os = "hurd", target_family = "wasm")))]
             let seconds = self.0.st_mtime;
-            #[cfg(any(target_os = "aix", target_os = "hurd"))]
+            #[cfg(any(target_os = "aix", target_os = "hurd", target_family = "wasm"))]
             let seconds = self.0.st_mtim.tv_sec;
 
-            #[cfg(not(any(target_os = "aix", target_os = "hurd")))]
+            #[cfg(not(any(target_os = "aix", target_os = "hurd", target_family = "wasm")))]
             let nanoseconds = self.0.st_mtime_nsec;
-            #[cfg(any(target_os = "aix", target_os = "hurd"))]
+            #[cfg(any(target_os = "aix", target_os = "hurd", target_family = "wasm"))]
             let nanoseconds = self.0.st_mtim.tv_nsec;
 
             // All operating systems treat the seconds as offset from unix epoch, hence it must
@@ -81,14 +81,14 @@ impl Metadata {
     pub fn created(&self) -> Option<SystemTime> {
         #[cfg(not(windows))]
         {
-            #[cfg(not(any(target_os = "aix", target_os = "hurd")))]
+            #[cfg(not(any(target_os = "aix", target_os = "hurd", target_family = "wasm")))]
             let seconds = self.0.st_ctime;
-            #[cfg(any(target_os = "aix", target_os = "hurd"))]
+            #[cfg(any(target_os = "aix", target_os = "hurd", target_family = "wasm"))]
             let seconds = self.0.st_ctim.tv_sec;
 
-            #[cfg(not(any(target_os = "aix", target_os = "hurd")))]
+            #[cfg(not(any(target_os = "aix", target_os = "hurd", target_family = "wasm")))]
             let nanoseconds = self.0.st_ctime_nsec;
-            #[cfg(any(target_os = "aix", target_os = "hurd"))]
+            #[cfg(any(target_os = "aix", target_os = "hurd", target_family = "wasm"))]
             let nanoseconds = self.0.st_ctim.tv_nsec;
 
             // All operating systems treat the seconds as offset from unix epoch, hence it must
